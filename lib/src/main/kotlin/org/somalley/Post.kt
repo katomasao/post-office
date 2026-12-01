@@ -25,9 +25,9 @@ data class Post (
 
     abstract class Countable(count: Int = 0) {
         var count: Int = count
-            set(varue: Int) {
-                if (varue >= 0)
-                    field = varue
+            set(value: Int) {
+                if (value >= 0)
+                    field = value
             }
 
         inline fun add(n: Int) {
