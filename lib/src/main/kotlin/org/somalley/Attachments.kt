@@ -28,11 +28,9 @@ sealed class AttachmentData {
         val sizes:      Array<Sizes>    = emptyArray(),
     ) : Framed {
         class Sizes (
-            val url:    String,
-            override val width:
-                        Int,
-            override val height:
-                        Int,
+            val url:                String,
+            override val width:     Int,
+            override val height:    Int,
         ) : Framed
     }
 
@@ -57,6 +55,46 @@ sealed class AttachmentData {
         val title:      String,
         val url:        String,
     ) : Timed
+
+    data class File (
+        val title:      String,
+        val size:       Long,
+        val ext:        String,
+        val url:        String,
+        val date:       Long,
+        val preview:    Photo.Sizes,
+    ) {
+
+        enum class FileType {
+            TEXT,
+            ARCHIVE,
+            GIF,
+            PICTURE,
+            AUDIO,
+            VIDEO,
+            EBOOK,
+            UNKNOWN,
+        }
+
+        val type: FileType = when (ext) {
+            "txt" -> FileType.TEXT
+            "zip", "rar", "bz2", "tar" -> FileType.ARCHIVE
+            "gif" -> FileType.GIF
+            "jpeg", "png" -> FileType.PICTURE
+            "mp3" -> FileType.AUDIO
+            "mp4" -> FileType.VIDEO
+            "pdf", "djvu" -> FileType.EBOOK
+            else -> FileType.UNKNOWN
+        }
+    }
+
+
+    data class Sticker (
+        val productId:  Int,
+        val stickerId:  Int,
+        val url:        String,
+        var isAllowed:  Boolean,
+    )
 }
 
 class PhotoAttachment () : Attachment<AttachmentData.Photo>() {
@@ -69,4 +107,12 @@ class VideoAttachment () : Attachment<AttachmentData.Video>() {
 
 class AudioAttachment () : Attachment<AttachmentData.Audio>() {
     override val type = "audio"
+}
+
+class FileAttachment () : Attachment<AttachmentData.File>() {
+    override val type = "file"
+}
+
+class StickerAttachment () : Attachment<AttachmentData.Sticker>() {
+    override val type = "sticker"
 }
