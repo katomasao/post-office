@@ -7,20 +7,22 @@ import kotlin.random.Random
 
 data class Post (
     var id:             Int         = Random.nextInt(),
-    var ownerId:        Int,
-    var fromId:         Int         = ownerId,
-    var created_by:     Int?        = null,
-    var date:           Long        = System.currentTimeMillis(),
+    val ownerId:        Int,
+    val fromId:         Int         = ownerId,
+    val createdBy:      Int?        = null,
+    val date:           Long        = System.currentTimeMillis(),
     var text:           String      = "", // presumably can be empty
-    var replyOwnerId:   Int?        = null,
-    var replyPostId:    Int?        = null,
+    val replyOwnerId:   Int?        = null,
+    val replyPostId:    Int?        = null,
     var friendsOnly:    Boolean     = false,
     var comments:       Comments    = Comments(),
-    var copyright:      String      = "user$id",
+    val copyright:      String      = "user$id",
     var likes:          Likes       = Likes(),
     var reposts:        Reposts     = Reposts(),
     var views:          Views       = Views(),
-    var post_type:      PostType    = PostType.POST,
+    var postType:       PostType    = PostType.POST,
+    val attachments:    Array<Attachment<AttachmentData>>
+                                    = emptyArray(),
 ) {
 
     abstract class Countable(count: Int = 0) {
@@ -64,5 +66,3 @@ data class Post (
     }
 
 }
-
-
